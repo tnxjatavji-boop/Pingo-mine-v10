@@ -8,6 +8,7 @@ import {
   HelpCircle,
 } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
+import { getApiUrl } from "../apiConfig";
 
 const FAQS = [
   {
@@ -48,7 +49,7 @@ export function Support() {
   const handleSupportClick = async () => {
     setLoadingSupport(true);
     try {
-      const res = await fetch("/api/support");
+      const res = await fetch(getApiUrl("/api/support"));
       const data = await res.json();
       if (data.url) {
         window.open(data.url, "_blank");

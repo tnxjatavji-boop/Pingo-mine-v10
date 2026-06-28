@@ -1,7 +1,8 @@
-import { LogOut, ShieldCheck, Activity, HeadphonesIcon } from "lucide-react";
-import { motion } from "motion/react";
+import { LogOut, ShieldCheck, Activity, HeadphonesIcon, Settings, Globe } from "lucide-react";
+import { motion, AnimatePresence } from "motion/react";
 import { useState } from "react";
 import { InstallApp } from "./InstallApp";
+import { toast } from "./Toast";
 
 export function Profile({
   onLogout,
@@ -12,6 +13,25 @@ export function Profile({
   userId: string;
   setActivePage: (page: string) => void;
 }) {
+  const [showServerSettings, setShowServerSettings] = useState(false);
+  const [serverUrl, setServerUrl] = useState(() => localStorage.getItem("backend_api_url") || "");
+
+  const handleSaveServer = () => {
+    if (serverUrl.trim()) {
+      let formattedUrl = serverUrl.trim();
+      if (!formattedUrl.startsWith("http://") && !formattedUrl.startsWith("https://")) {
+        formattedUrl = "https://" + formattedUrl;
+      }
+      localStorage.setItem("backend_api_url", formattedUrl);
+      setServerUrl(formattedUrl);
+      toast("Custom backend URL applied!");
+    } else {
+      localStorage.removeItem("backend_api_url");
+      setServerUrl("");
+      toast("Reset to default app server!");
+    }
+  };
+
   return (
     <div className="w-full">
       <motion.div
@@ -54,7 +74,7 @@ export function Profile({
         initial={{ scale: 0.95, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         transition={{ duration: 0.4, delay: 0.2, ease: "easeOut" }}
-        className="glass-light rounded-3xl overflow-hidden"
+        className="glass-light rounded-3xl overflow-hidden mb-6"
       >
         <div className="p-6 border-b border-slate-200 flex justify-between items-center text-sm group hover:bg-slate-50 transition-colors cursor-default">
           <span className="text-slate-500 font-medium flex items-center gap-2">
@@ -77,6 +97,18 @@ export function Profile({
           </span>
         </button>
         <button
+          onClick={() => setShowServerSettings(!showServerSettings)}
+          className="w-full p-6 border-b border-slate-200 flex items-center justify-center gap-3 text-slate-600 hover:bg-slate-50 transition-colors cursor-pointer group"
+        >
+          <Settings
+            size={18}
+            className={`group-hover:rotate-45 transition-transform duration-300 ${showServerSettings ? "rotate-45 text-indigo-600" : ""}`}
+          />
+          <span className="text-xs font-bold uppercase tracking-widest">
+            Connection Settings
+          </span>
+        </button>
+        <button
           onClick={onLogout}
           className="w-full p-6 flex items-center justify-center gap-3 text-slate-500 hover:text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer group"
         >
@@ -89,6 +121,39 @@ export function Profile({
           </span>
         </button>
       </motion.div>
+
+      <AnimatePresence>
+        {showServerSettings && (
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            className="glass-light rounded-3xl p-6 overflow-hidden border border-slate-200"
+          >
+            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3 flex items-center gap-2">
+              <Globe size={14} className="text-indigo-500" /> Live Backend Server
+            </h3>
+            <p className="text-[10px] text-slate-400 leading-relaxed mb-4">
+              If running this app statically from Netlify or custom domains, enter your hosted Express API URL below (e.g. <code>https://your-backend.run.app</code>). Leave empty to use the default applet server.
+            </p>
+            <div className="flex gap-2">
+              <input
+                type="text"
+                placeholder="https://ais-pre-3xyvj7flkzhpm4jtclhmm6-28634364797.asia-southeast1.run.app"
+                value={serverUrl}
+                onChange={(e) => setServerUrl(e.target.value)}
+                className="flex-1 bg-white border border-slate-200 text-slate-800 px-3 py-2.5 rounded-xl outline-none focus:border-indigo-500 transition-all text-xs"
+              />
+              <button
+                onClick={handleSaveServer}
+                className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-[10px] uppercase tracking-wider px-4 py-2.5 rounded-xl transition-all cursor-pointer"
+              >
+                Apply
+              </button>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

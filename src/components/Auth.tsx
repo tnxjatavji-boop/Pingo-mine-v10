@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { toast } from "./Toast";
 import { InstallApp } from "./InstallApp";
+import { getApiUrl } from "../apiConfig";
 
 export function Auth({ onLogin }: { onLogin: (userId: string) => void }) {
   const [isLogin, setIsLogin] = useState(true);
@@ -34,7 +35,7 @@ export function Auth({ onLogin }: { onLogin: (userId: string) => void }) {
     setIsLoading(true);
     try {
       const endpoint = isLogin ? "/api/login" : "/api/register";
-      const res = await fetch(endpoint, {
+      const res = await fetch(getApiUrl(endpoint), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email, password, name, referralCode }),

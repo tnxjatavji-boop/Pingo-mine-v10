@@ -7,6 +7,7 @@ import {
   Clock,
 } from "lucide-react";
 import { motion } from "motion/react";
+import { getApiUrl } from "../apiConfig";
 
 export function History({ userId }: { userId: string }) {
   const [history, setHistory] = useState<any[]>([]);
@@ -16,7 +17,7 @@ export function History({ userId }: { userId: string }) {
     const fetchHistory = async () => {
       try {
         const res = await fetch(
-          `/api/history?userId=${encodeURIComponent(userId)}`,
+          getApiUrl(`/api/history?userId=${encodeURIComponent(userId)}`),
         );
         const data = await res.json();
         if (data.history) {

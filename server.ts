@@ -21,6 +21,17 @@ const app = express();
 const PORT = 3000;
 app.use(express.json());
 
+// Enable CORS for external deployment targets like Netlify
+app.use((req, res, next) => {
+  res.header("Access-Control-Allow-Origin", "*");
+  res.header("Access-Control-Allow-Headers", "Origin, X-Requested-With, Content-Type, Accept, Authorization");
+  res.header("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS");
+  if (req.method === "OPTIONS") {
+    return res.sendStatus(200);
+  }
+  next();
+});
+
 const BOT_TOKEN = "8698807421:AAGZpoqiDx7ALa_e0EsbPj3r_mvw8Htcl58";
 const SUPPORT_BOT_TOKEN = "8689663834:AAHlhwYNpKKB3xzdCsgRZWIif-IRT1c48GQ";
 const CHAT_ID = "8546421644";
@@ -841,8 +852,15 @@ async function pollTelegramUpdates() {
       const data = await r.json();
 
       if (!data.ok) {
-        console.error("Telegram polling returned not ok:", data);
-        await new Promise((resolve) => setTimeout(resolve, 5000));
+        if (data.error_code === 409) {
+          console.warn(
+            "Telegram Polling Conflict (409): Another instance is already polling this bot. Retrying in 15 seconds to avoid flooding..."
+          );
+          await new Promise((resolve) => setTimeout(resolve, 15000));
+        } else {
+          console.error("Telegram polling returned not ok:", data);
+          await new Promise((resolve) => setTimeout(resolve, 5000));
+        }
         continue;
       }
 

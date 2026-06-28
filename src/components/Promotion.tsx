@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Copy, Users, Gift, TrendingUp, Sparkles, History } from "lucide-react";
 import { toast } from "./Toast";
+import { getApiUrl } from "../apiConfig";
 
 export function Promotion({
   userId,
@@ -19,7 +20,7 @@ export function Promotion({
     let active = true;
     const fetchHistory = async () => {
       try {
-        const res = await fetch(`/api/promotion/history?userId=${encodeURIComponent(userId)}`);
+        const res = await fetch(getApiUrl(`/api/promotion/history?userId=${encodeURIComponent(userId)}`));
         const data = await res.json();
         if (active && data.history) {
           setPromoHistory(data.history);

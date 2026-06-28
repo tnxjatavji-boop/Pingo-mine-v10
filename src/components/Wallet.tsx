@@ -8,6 +8,7 @@ import {
   Activity,
 } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
+import { getApiUrl } from "../apiConfig";
 
 const DEPOSIT_UPIS = [
   "deepak.1922@superyes",
@@ -74,7 +75,7 @@ export function Wallet({ balance, userId, fetchBalance, wagerData }: any) {
     }
     setIsLoading(true);
     try {
-      const res = await fetch("/api/deposit", {
+      const res = await fetch(getApiUrl("/api/deposit"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ userId, utr, amount: Number(amount) }),
@@ -107,7 +108,7 @@ export function Wallet({ balance, userId, fetchBalance, wagerData }: any) {
 
     setIsLoading(true);
     try {
-      const res = await fetch("/api/withdraw", {
+      const res = await fetch(getApiUrl("/api/withdraw"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ userId, upi: withdrawUpi, amount: amt }),

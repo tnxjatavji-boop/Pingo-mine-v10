@@ -15,6 +15,7 @@ import { BottomNav } from "./components/BottomNav";
 import { ToastProvider, toast } from "./components/Toast";
 import { Auth } from "./components/Auth";
 import { User, Gem } from "lucide-react";
+import { getApiUrl } from "./apiConfig";
 
 export default function App() {
   const [userId, setUserId] = useState(
@@ -46,7 +47,7 @@ export default function App() {
   const handleSupportClick = async () => {
     setLoadingSupport(true);
     try {
-      const res = await fetch("/api/support");
+      const res = await fetch(getApiUrl("/api/support"));
       const data = await res.json();
       if (data.url) {
         window.open(data.url, "_blank");
@@ -65,7 +66,7 @@ export default function App() {
     if (!isAuthenticated || !userId) return;
     try {
       const res = await fetch(
-        `/api/balance?userId=${encodeURIComponent(userId)}`,
+        getApiUrl(`/api/balance?userId=${encodeURIComponent(userId)}`),
       );
       const data = await res.json();
       if (data.error === "User not found") {
@@ -87,7 +88,7 @@ export default function App() {
 
   const updateBalanceServer = async (betAmount: number, winAmount: number) => {
     try {
-      const res = await fetch("/api/update_balance", {
+      const res = await fetch(getApiUrl("/api/update_balance"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ userId, betAmount, winAmount }),
