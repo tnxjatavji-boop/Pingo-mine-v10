@@ -1,0 +1,6 @@
+{
+  "name": "Mines Game",
+  "description": "A premium Mines betting game with an interactive grid, automated multiplier logic, robust security features, and a layered promotion network.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

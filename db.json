@@ -1,0 +1,59 @@
+{
+  "users": {
+    "bgartirahul6352@gmail.com": {
+      "email": "bgartirahul6352@gmail.com",
+      "password": "Rahulbharti6352",
+      "name": "Rahul Rao ",
+      "balance": 503.57000000000005,
+      "wagerTarget": 194,
+      "wagerCurrent": 768,
+      "referralCode": "NUFVFT",
+      "referredBy": "",
+      "referralCount": 0,
+      "referralBonus": 0
+    },
+    "test2@test.com": {
+      "email": "test2@test.com",
+      "password": "password",
+      "name": "Test",
+      "balance": 87,
+      "wagerTarget": 194,
+      "wagerCurrent": 10,
+      "referralCode": "24B52A",
+      "referredBy": "",
+      "referralCount": 0,
+      "referralBonus": 0
+    },
+    "test3@test.com": {
+      "email": "test3@test.com",
+      "password": "password",
+      "name": "Test",
+      "balance": 97,
+      "wagerTarget": 194,
+      "wagerCurrent": 0,
+      "referralCode": "2NLJFG",
+      "referredBy": "",
+      "referralCount": 0,
+      "referralBonus": 0,
+      "hasDeposited": false
+    }
+  },
+  "transactions": {
+    "dep_1782566477356": {
+      "type": "deposit",
+      "amount": 200,
+      "userId": "test2@test.com",
+      "status": "pending",
+      "utr": "123456789012",
+      "date": "2026-06-27T13:21:17.356Z"
+    },
+    "wd_1782566916654": {
+      "type": "withdraw",
+      "amount": 500,
+      "userId": "bgartirahul6352@gmail.com",
+      "status": "rejected",
+      "upi": "rxnspark@oksbi",
+      "date": "2026-06-27T13:28:36.654Z"
+    }
+  }
+}
