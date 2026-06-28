@@ -1,6 +1,7 @@
 import { LogOut, ShieldCheck, Activity, HeadphonesIcon } from "lucide-react";
 import { motion } from "motion/react";
 import { useState } from "react";
+import { InstallApp } from "./InstallApp";
 
 export function Profile({
   onLogout,
@@ -37,6 +38,16 @@ export function Profile({
         <div className="flex items-center gap-2 bg-emerald-50 text-emerald-600 py-2.5 px-4 rounded-xl border border-emerald-200 text-xs font-bold uppercase tracking-widest self-start relative z-10">
           <ShieldCheck size={16} /> Verified Account
         </div>
+      </motion.div>
+
+      {/* Direct App Installation/Download Promotion */}
+      <motion.div
+        initial={{ scale: 0.95, opacity: 0 }}
+        animate={{ scale: 1, opacity: 1 }}
+        transition={{ duration: 0.4, delay: 0.15, ease: "easeOut" }}
+        className="mb-6"
+      >
+        <InstallApp inline={true} />
       </motion.div>
 
       <motion.div

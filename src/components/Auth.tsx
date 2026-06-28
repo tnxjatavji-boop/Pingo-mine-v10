@@ -11,6 +11,7 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import { toast } from "./Toast";
+import { InstallApp } from "./InstallApp";
 
 export function Auth({ onLogin }: { onLogin: (userId: string) => void }) {
   const [isLogin, setIsLogin] = useState(true);
@@ -220,6 +221,10 @@ export function Auth({ onLogin }: { onLogin: (userId: string) => void }) {
             <CheckCircle2 size={14} className="text-emerald-500" /> Provably
             Fair
           </div>
+        </div>
+        
+        <div className="w-full max-w-xs mx-auto pt-2">
+          <InstallApp />
         </div>
       </motion.div>
     </div>
